@@ -1,0 +1,67 @@
+/* ── CATEGORY HERO ── */
+.category-hero {
+  background: var(--clr-black);
+  color: var(--clr-white);
+  text-align: center;
+  padding: 4rem 0;
+  margin-bottom: 7.5rem;
+}
+
+/* ── PRODUCTS LIST ── */
+.products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7.5rem;
+  padding-bottom: 7.5rem;
+}
+
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 7.8125rem;
+}
+
+.product-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.product-row img {
+  width: 540px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.product-row-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.product-row-text h2 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.loading {
+  text-align: center;
+  padding: 4rem;
+  color: rgba(0,0,0,0.5);
+  font-size: 1.125rem;
+}
+
+@media (max-width: 768px) {
+  .product-row,
+  .product-row.reverse {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .product-row img {
+    width: 100%;
+  }
+
+  .category-hero {
+    margin-bottom: 4rem;
+  }
+}

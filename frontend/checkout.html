@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audiophile | Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/checkout.css" />
+</head>
+<body>
+
+  <nav id="main-nav"></nav>
+
+  <main class="container">
+    <a href="javascript:history.back()" class="back-btn">Go Back</a>
+
+    <div class="checkout-layout">
+
+      <!-- Form -->
+      <div class="checkout-form-wrap">
+        <h3>Checkout</h3>
+
+        <div class="form-section">
+          <p class="overline">Billing Details</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" placeholder="Alexei Ward" />
+              <span class="field-error"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="alexei@mail.com" />
+              <span class="field-error"></span>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+1 202-555-0136" />
+              <span class="field-error"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <p class="overline">Shipping Info</p>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="address">Address</label>
+              <input type="text" id="address" placeholder="1137 Williams Avenue" />
+              <span class="field-error"></span>
+            </div>
+            <div class="field">
+              <label for="zip">ZIP Code</label>
+              <input type="text" id="zip" placeholder="10001" />
+              <span class="field-error"></span>
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <input type="text" id="city" placeholder="New York" />
+              <span class="field-error"></span>
+            </div>
+            <div class="field">
+              <label for="country">Country</label>
+              <input type="text" id="country" placeholder="United States" />
+              <span class="field-error"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <p class="overline">Payment Details</p>
+          <div class="form-grid">
+            <label class="payment-label">Payment Method</label>
+            <div class="payment-options">
+              <label class="radio-option">
+                <input type="radio" name="payment" value="e-money" checked />
+                <span>e-Money</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="payment" value="cash" />
+                <span>Cash on Delivery</span>
+              </label>
+            </div>
+            <div id="emoney-fields" class="field emoney-field">
+              <div class="field">
+                <label for="emoney-number">e-Money Number</label>
+                <input type="text" id="emoney-number" placeholder="238521993" />
+                <span class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="emoney-pin">e-Money PIN</label>
+                <input type="text" id="emoney-pin" placeholder="6891" />
+                <span class="field-error"></span>
+              </div>
+            </div>
+            <div id="cash-message" class="cash-message" style="display:none;">
+              <img src="/assets/checkout/icon-cash-on-delivery.svg" alt="Cash" />
+              <p>The 'Cash on Delivery' option enables you to pay in cash when our delivery courier arrives at your residence. Just make sure your address is correct so that your order will not be cancelled.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="checkout-summary">
+        <h6>Summary</h6>
+        <div id="summary-items" class="summary-items"></div>
+        <div class="summary-totals">
+          <div class="summary-row">
+            <span>Total</span>
+            <span id="summary-total">$ 0</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="summary-shipping">$ 50</span>
+          </div>
+          <div class="summary-row">
+            <span>VAT (Included)</span>
+            <span id="summary-vat">$ 0</span>
+          </div>
+          <div class="summary-row grand">
+            <span>Grand Total</span>
+            <span id="summary-grand">$ 0</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="place-order-btn" style="width:100%">Continue & Pay</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Order Confirmation Modal -->
+  <div class="confirm-overlay" id="confirm-overlay" style="display:none;">
+    <div class="confirm-modal">
+      <img src="/assets/checkout/icon-order-confirmation.svg" alt="Confirmed" />
+      <h3>Thank you<br>for your order</h3>
+      <p>You will receive an email confirmation shortly.</p>
+      <div class="confirm-items" id="confirm-items"></div>
+      <div class="confirm-grand">
+        <span>Grand Total</span>
+        <span id="confirm-grand">$ 0</span>
+      </div>
+      <a href="/index.html" class="btn btn-primary" style="width:100%;text-align:center;">Back to Home</a>
+    </div>
+  </div>
+
+  <footer id="main-footer"></footer>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>
